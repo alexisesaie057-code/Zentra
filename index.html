@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENTRA</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#080d14;
+  color:white;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px;
+  border-bottom:1px solid #263344;
+}
+.logo{font-size:27px;font-weight:bold;color:#00cfff}
+select{
+  background:#172231;color:white;
+  padding:9px;border:1px solid #34465b;
+  border-radius:8px;
+}
+main{padding:25px 18px}
+.hero{
+  text-align:center;
+  padding:35px 15px;
+  background:linear-gradient(140deg,#102b43,#101522);
+  border-radius:20px;
+}
+.hero h1{font-size:34px;margin:5px}
+.hero span{color:#00cfff}
+.hero p{color:#c3d0dc;line-height:1.6}
+button{
+  background:#00bde9;color:#06121c;
+  border:0;border-radius:10px;
+  padding:13px 22px;font-weight:bold;
+  font-size:16px;
+}
+h2{margin-top:30px}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+.item{
+  background:#131e2b;
+  border:1px solid #29394b;
+  border-radius:14px;
+  padding:20px 12px;
+  text-align:center;
+}
+.item .emoji{font-size:29px}
+.item h3{font-size:16px}
+.item p{font-size:12px;color:#aab8c7}
+footer{text-align:center;padding:25px;color:#8291a2}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ZENTRA</div>
+  <select id="language">
+    <option value="fr">Français</option>
+    <option value="ht">Kreyòl</option>
+    <option value="en">English</option>
+  </select>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Bienvenue sur <span>ZENTRA</span></h1>
+    <p>Un seul espace pour découvrir, communiquer et créer.</p>
+    <button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+      Commencer
+    </button>
+  </section>
+
+  <h2 id="services">Découvrir ZENTRA</h2>
+
+  <section class="grid">
+    <div class="item">
+      <div class="emoji">🎬</div>
+      <h3>Vidéos et films</h3>
+      <p>Découvrez des vidéos et des films.</p>
+    </div>
+    <div class="item">
+      <div class="emoji">💬</div>
+      <h3>Messagerie</h3>
+      <p>Communiquez avec vos proches.</p>
+    </div>
+    <div class="item">
+      <div class="emoji">🌍</div>
+      <h3>Apprendre une langue</h3>
+      <p>Découvrez de nouvelles langues.</p>
+    </div>
+    <div class="item">
+      <div class="emoji">📸</div>
+      <h3>Photos</h3>
+      <p>Partagez vos souvenirs.</p>
+    </div>
+    <div class="item">
+      <div class="emoji">🛍️</div>
+      <h3>Marketplace</h3>
+      <p>Achetez et vendez des produits.</p>
+    </div>
+    <div class="item">
+      <div class="emoji">📁</div>
+      <h3>Transfert de fichiers</h3>
+      <p>Partagez vos fichiers.</p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 ZENTRA — Connectez-vous au monde.</footer>
+
+<script>
+const language = document.getElementById("language");
+language.addEventListener("change", function(){
+  if(this.value === "ht") {
+    alert("Byenveni sou ZENTRA!");
+  } else if(this.value === "en") {
+    alert("Welcome to ZENTRA!");
+  } else {
+    alert("Bienvenue sur ZENTRA!");
+  }
+});
+</script>
+
+</body>
+  </html>
+  

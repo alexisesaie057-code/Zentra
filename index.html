@@ -133,15 +133,36 @@ language.addEventListener("change", function(){
 </script>
 
   <script>
-  document.querySelectorAll('.item').forEach(function(item) {
+    document.querySelectorAll('.item').forEach(function(item) {
   item.addEventListener('click', function() {
     const titre = item.querySelector('h3').textContent;
 
     if (titre === 'Messagerie') {
       const message = prompt('Écrivez votre message :');
-      if (message) {
-        alert('Votre message a été écrit sur ZENTRA !');
-      }
+      if (message) alert('Votre message a été écrit sur ZENTRA !');
+
+    } else if (titre === 'Photos') {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+
+      input.onchange = function() {
+        const file = input.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function() {
+          const image = document.createElement('img');
+          image.src = reader.result;
+          image.style.maxWidth = '100%';
+          image.style.marginTop = '20px';
+          document.body.appendChild(image);
+        };
+        reader.readAsDataURL(file);
+      };
+
+      input.click();
+
     } else {
       alert('Bienvenue dans ' + titre + ' sur ZENTRA !');
     }

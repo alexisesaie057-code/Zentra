@@ -132,6 +132,13 @@ language.addEventListener("change", function(){
 });
 </script>
 
-</body>
+<script>
+document.querySelectorAll('.item').forEach(function(item) {
+  item.addEventListener('click', function() {
+    const titre = item.querySelector('h3').textContent;
+    alert('Bienvenue dans ' + titre + ' sur ZENTRA !');
+  });
+});
+      </script></body>
   </html>
   

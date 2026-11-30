@@ -187,6 +187,17 @@ boutonPhoto.onclick = function(e) {
 
 produit.appendChild(boutonPhoto);
 produit.appendChild(inputPhoto);
+     const boutonAcheter = document.createElement('button');
+boutonAcheter.textContent = 'Acheter';
+boutonAcheter.style.display = 'block';
+boutonAcheter.style.marginTop = '10px';
+
+boutonAcheter.onclick = function(e) {
+  e.stopPropagation();
+  alert('Vous souhaitez acheter : ' + nom + ' au prix de ' + prix + '$');
+};
+
+produit.appendChild(boutonAcheter);
     }
 
    else if (titre === 'Messagerie') {

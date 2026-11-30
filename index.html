@@ -155,6 +155,38 @@ produit.addEventListener('click', function(e) {
   e.stopPropagation();
 });
 item.appendChild(produit);
+      const boutonPhoto = document.createElement('button');
+boutonPhoto.textContent = 'Ajouter une photo';
+
+const inputPhoto = document.createElement('input');
+inputPhoto.type = 'file';
+inputPhoto.accept = 'image/*';
+inputPhoto.style.display = 'none';
+
+inputPhoto.onchange = function() {
+  const fichier = inputPhoto.files[0];
+  if (!fichier) return;
+
+  const lecteur = new FileReader();
+  lecteur.onload = function() {
+    const image = document.createElement('img');
+    image.src = lecteur.result;
+    image.style.width = '100%';
+    image.style.maxHeight = '180px';
+    image.style.objectFit = 'contain';
+    image.style.marginTop = '10px';
+    produit.appendChild(image);
+  };
+  lecteur.readAsDataURL(fichier);
+};
+
+boutonPhoto.onclick = function(e) {
+  e.stopPropagation();
+  inputPhoto.click();
+};
+
+produit.appendChild(boutonPhoto);
+produit.appendChild(inputPhoto);
     }
 
    else if (titre === 'Messagerie') {

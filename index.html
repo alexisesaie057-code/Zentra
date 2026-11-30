@@ -143,7 +143,18 @@ language.addEventListener("change", function(){
   const prix = prompt('Prix du produit :');
   if (!prix) return;
 
-  alert('Produit ajouté : ' + nom + ' — Prix : ' + prix);
+  
+      const produit = document.createElement('div');
+produit.textContent = nom + ' — ' + prix + '$';
+produit.style.background = '#203447';
+produit.style.padding = '12px';
+produit.style.marginTop = '10px';
+produit.style.borderRadius = '10px';
+produit.style.color = 'white';
+produit.addEventListener('click', function(e) {
+  e.stopPropagation();
+});
+item.appendChild(produit);
     }
 
    else if (titre === 'Messagerie') {

@@ -136,8 +136,17 @@ language.addEventListener("change", function(){
     document.querySelectorAll('.item').forEach(function(item) {
   item.addEventListener('click', function() {
     const titre = item.querySelector('h3').textContent;
+    if (titre === 'Marketplace') {
+  const nom = prompt('Nom du produit :');
+  if (!nom) return;
 
-    if (titre === 'Messagerie') {
+  const prix = prompt('Prix du produit :');
+  if (!prix) return;
+
+  alert('Produit ajouté : ' + nom + ' — Prix : ' + prix);
+    }
+
+   else if (titre === 'Messagerie') {
       const message = prompt('Écrivez votre message :');
       if (message) alert('Votre message a été écrit sur ZENTRA !');
 

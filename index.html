@@ -181,6 +181,16 @@ inputPhoto.onchange = function() {
 };
 
 boutonPhoto.onclick = function(e) {
+  const montant = Number(prix);
+if (!Number.isFinite(montant) || montant <= 0) {
+  alert('Veuillez entrer un prix valide.');
+  return;
+}
+
+const commission = montant * 0.05;
+const vendeur = montant - commission;
+
+alert('Prix : ' + montant + '$\nCommission ZENTRA (5%) : ' + commission + '$\nMontant du vendeur : ' + vendeur + '$');
   e.stopPropagation();
   inputPhoto.click();
 };
@@ -194,7 +204,7 @@ boutonAcheter.style.marginTop = '10px';
 
 boutonAcheter.onclick = function(e) {
   e.stopPropagation();
-  alert('Vous souhaitez acheter : ' + nom + ' au prix de ' + prix + '$');
+  
 };
 
 produit.appendChild(boutonAcheter);

@@ -113,6 +113,7 @@ footer{text-align:center;padding:25px;color:#8291a2}
       <h3>Marketplace</h3>
       <p>Achetez et vendez des produits.</p>
     </div>
+    <div id="produits-liste"></div>
     <div class="item">
       <div class="emoji">📁</div>
       <h3>Transfert de fichiers</h3>
@@ -159,6 +160,7 @@ produit.addEventListener('click', function(e) {
   e.stopPropagation();
 });
 item.appendChild(produit);
+      document.getElementById('produits-liste').appendChild(produit);
       const listeProduits = document.getElementById('produits-disponibles');
 
 if (listeProduits) {

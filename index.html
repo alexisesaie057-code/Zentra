@@ -159,6 +159,11 @@ produit.addEventListener('click', function(e) {
   e.stopPropagation();
 });
 item.appendChild(produit);
+      const listeProduits = document.getElementById('produits-disponibles');
+
+if (listeProduits) {
+  listeProduits.appendChild(produit);
+    }
       const boutonPhoto = document.createElement('button');
 boutonPhoto.textContent = 'Ajouter une photo';
 
